@@ -49,6 +49,7 @@ def source_files(root=ROOT):
     for base, dirs, names in os.walk(str(root)):
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not d.endswith('.egg-info')]
         for name in sorted(names):
+            if name == ".git":continue
             path = Path(base, name)
             relative = path.relative_to(root).as_posix()
             if relative in {'release-manifest.json', 'PKG-INFO', 'setup.cfg'}:
